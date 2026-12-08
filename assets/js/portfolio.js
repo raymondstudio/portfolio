@@ -77,4 +77,23 @@
       form.removeAttribute("aria-busy");
     }
   });
+
+  const certificateDialog = document.querySelector("#certificate-dialog");
+  const certificateImage = document.querySelector("#certificate-dialog-image");
+  const certificateTitle = document.querySelector("#certificate-dialog-title");
+  document.querySelectorAll("[data-certificate]").forEach((preview) => {
+    preview.addEventListener("click", () => {
+      const title = preview.dataset.title || "Certificate preview";
+      certificateImage.src = preview.dataset.certificate;
+      certificateImage.alt = title;
+      certificateTitle.textContent = title;
+      certificateDialog.showModal();
+    });
+  });
+  certificateDialog
+    ?.querySelector(".certificate-dialog-close")
+    ?.addEventListener("click", () => certificateDialog.close());
+  certificateDialog?.addEventListener("click", (event) => {
+    if (event.target === certificateDialog) certificateDialog.close();
+  });
 })();
